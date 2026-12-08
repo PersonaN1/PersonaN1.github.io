@@ -4,8 +4,8 @@
       {
         "appIDs": ["W9366A33V5.io.github.personan1.trainingloop"],
         "components": [
-          { "/": "/s", "comment": "Shipment from a coach: data after #" },
-          { "/": "/s/", "comment": "Same, with a trailing slash" }
+          { "/": "/TrainingLoop/s", "comment": "Shipment from a coach: data after #" },
+          { "/": "/TrainingLoop/s/", "comment": "Same, with a trailing slash" }
         ]
       }
     ]

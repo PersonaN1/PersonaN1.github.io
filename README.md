@@ -1,17 +1,11 @@
 # PersonaN1.github.io
 
-Корневой сайт GitHub Pages для `personan1.github.io`. Проекты (`/TrainingLoop/`, `/SetLoop/`) живут в своих
-репозиториях; здесь только то, что должно лежать в корне домена.
+Корень домена `personan1.github.io`. Здесь только то, что GitHub Pages может отдать лишь из корневого репозитория;
+сами сайты и код приложений — в их репозиториях (`/TrainingLoop/`, `/SetLoop/`).
 
-- `.well-known/apple-app-site-association` — Universal Links: ссылки `/s#…` открывают TrainingLoop.
-  `.nojekyll` нужен, чтобы GitHub Pages отдавал папку `.well-known`.
-- `s/` — страница Отправки тренера для тех, у кого нет TrainingLoop: раскодирует данные после `#` в браузере и
-  показывает тренировки текстом. Данные на сервер не уходят.
-  - `shipment.js` — декодер, те же правила, что `ShipmentCodec` в TrainingLoopCore (TrainingLoop TECH T14).
-  - `catalog.json` — встроенные упражнения по номерам. Генерируется в репозитории TrainingLoop:
-    `python3 tools/export_catalog.py ../PersonaN1.github.io/s/catalog.json`.
-- `test/` — `node --test`: декодер читает общие тестовые ссылки приложения (`shipments-v1.json` копируется из
-  TrainingLoop `Packages/TrainingLoopCore/Tests/TrainingLoopCoreTests/Fixtures/`).
+- `.well-known/apple-app-site-association` — Universal Links: ссылки тренера `/TrainingLoop/s#…` открывают TrainingLoop.
+  Страница для тех, у кого приложения нет, и её тесты — в репозитории TrainingLoop (`site/s/`, docs/TECH.md T14).
+- `.nojekyll` — чтобы GitHub Pages отдавал папку `.well-known`.
+- `index.html` — указатель на приложения.
 
-Ссылки живут в переписках вечно: путь `/s` и формат v1 не меняются, аккаунт GitHub не переименовывается
-(coach-research ADR 0001).
+Путь `/TrainingLoop/s` не меняется: ссылки живут в переписках.
